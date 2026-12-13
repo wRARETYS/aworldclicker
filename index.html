@@ -8,50 +8,70 @@
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:'Segoe UI',sans-serif}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;transition:background .6s;overflow-x:hidden;position:relative}
 .bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.hide-ui-btn{position:fixed;top:14px;right:16px;z-index:999;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(15,23,42,.82);color:#fff;font-size:.8rem;font-weight:800;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
+.top-controls{position:fixed;top:14px;right:16px;z-index:999;display:flex;gap:8px}
+.hide-ui-btn{padding:8px 13px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(15,23,42,.85);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
 .hide-ui-btn:hover{background:#4f46e5;border-color:#a5b4fc;transform:scale(1.04)}
+.hide-ui-btn.muted{border-color:#ef4444;color:#fca5a5}
 body.ui-hidden .container,body.ui-hidden .ornament{opacity:0!important;pointer-events:none!important}
 .ornament{position:fixed;left:0;top:0;bottom:0;width:54px;background:#fff radial-gradient(#d22730 22%,transparent 23%) 0 0/27px 27px;box-shadow:3px 0 12px rgba(0,0,0,.3);z-index:5;transition:opacity .3s}
-.container{margin-left:54px;width:100%;max-width:1400px;display:grid;grid-template-columns:1fr 1.1fr 1.45fr;gap:20px;position:relative;z-index:2;transition:opacity .3s}
+.container{margin-left:54px;width:100%;max-width:1420px;display:grid;grid-template-columns:1fr 1.1fr 1.55fr;gap:20px;position:relative;z-index:2;transition:opacity .3s}
 @media(max-width:1060px){.container{grid-template-columns:1fr}}
 .card{background:rgba(255,255,255,.96);border-radius:22px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;height:665px;min-width:0;position:relative;transition:.4s}
 .card.frenzy-glow{box-shadow:0 0 35px #f97316,0 0 15px #ef4444!important;border:3px solid #f97316!important}
 .card.spin-glow{box-shadow:0 0 40px #3b82f6,0 0 20px #8b5cf6!important;border:3px solid #6366f1!important}
-.top-center{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-h1{font-size:1.32rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wheel-btn{padding:6px 10px;border-radius:10px;border:2px solid #8b5cf6;background:#f3e8ff;color:#6d28d9;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.top-center{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+h1{font-size:1.25rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wheel-btn{padding:6px 9px;border-radius:10px;border:2px solid #8b5cf6;background:#f3e8ff;color:#6d28d9;font-size:.73rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .wheel-btn:hover{background:#8b5cf6;color:#fff}
 .wheel-btn.free{border-color:#16a34a;background:#dcfce7;color:#15803d;animation:pulse 1.5s infinite}
+.meteor-btn{padding:6px 12px;border-radius:10px;border:2px solid #f59e0b;background:linear-gradient(90deg,#fef3c7,#fde68a);color:#b45309;font-size:.75rem;font-weight:800;cursor:pointer;margin-bottom:6px;animation:pulse 1s infinite;display:none}
+.meteor-btn.show{display:inline-block}
+.meteor-star{position:fixed;top:-50px;font-size:40px;cursor:pointer;z-index:500;filter:drop-shadow(0 0 10px #f59e0b);animation:meteorFall 3.2s linear forwards}
+@keyframes meteorFall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(112vh) rotate(360deg)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:6px}
-.rebirth-badge,.super-badge,.cosmic-badge,.gal-badge,.total-badge,.ach-badge{color:#fff;font-size:.7rem;font-weight:700;padding:3px 7px;border-radius:20px}
-.rebirth-badge{background:#7b2cbf}.super-badge{background:#ea580c}.cosmic-badge{background:#1e1b4b;border:1px solid #818cf8}.gal-badge{background:#be185d;border:1px solid #f472b6}.total-badge{background:#0f766e}.ach-badge{background:#eab308;color:#222}
-.score{font-size:2.15rem;font-weight:800;color:#d22730;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums;width:100%;overflow:hidden;text-overflow:ellipsis}
-.stats-sub{font-size:.83rem;color:#009739;font-weight:600;margin:4px 0 8px;text-align:center;line-height:1.35;font-variant-numeric:tabular-nums}
-.quest-box{width:94%;background:rgba(248,250,252,.9);border:2px solid #cbd5e1;border-radius:12px;padding:7px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.quest-info{flex:1;min-width:0}.quest-title{font-size:.76rem;font-weight:800;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quest-prog{font-size:.7rem;color:#64748b;font-weight:600}
-.quest-claim{padding:5px 9px;border-radius:8px;border:none;background:#cbd5e1;color:#475569;font-size:.73rem;font-weight:800;cursor:not-allowed;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:5px}
+.rebirth-badge,.super-badge,.cosmic-badge,.gal-badge,.total-badge,.ach-badge,.tp-badge{color:#fff;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:20px}
+.rebirth-badge{background:#7b2cbf}.super-badge{background:#ea580c}.cosmic-badge{background:#1e1b4b;border:1px solid #818cf8}.gal-badge{background:#be185d;border:1px solid #f472b6}.total-badge{background:#0f766e}.ach-badge{background:#eab308;color:#222;cursor:pointer}.tp-badge{background:#059669}
+.ach-badge:hover{transform:scale(1.06)}
+.score{font-size:2.05rem;font-weight:800;color:#d22730;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums;width:100%;overflow:hidden;text-overflow:ellipsis}
+.stats-sub{font-size:.81rem;color:#009739;font-weight:600;margin:4px 0 6px;text-align:center;line-height:1.35;font-variant-numeric:tabular-nums}
+.quest-box{width:94%;background:rgba(248,250,252,.9);border:2px solid #cbd5e1;border-radius:12px;padding:6px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.quest-info{flex:1;min-width:0}.quest-title{font-size:.74rem;font-weight:800;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quest-prog{font-size:.68rem;color:#64748b;font-weight:600}
+.quest-claim{padding:5px 9px;border-radius:8px;border:none;background:#cbd5e1;color:#475569;font-size:.72rem;font-weight:800;cursor:not-allowed;white-space:nowrap}
 .quest-claim.ready{background:#16a34a;color:#fff;cursor:pointer;animation:pulse 1.2s infinite}
-.combo-wrap{width:90%;margin-bottom:10px;text-align:center}
-.combo-label{font-size:.72rem;font-weight:700;color:#ea580c;margin-bottom:3px}
-.combo-bar{width:100%;height:9px;background:#e2e8f0;border-radius:10px;overflow:hidden}
+.combo-wrap{width:90%;margin-bottom:6px;text-align:center}
+.combo-label{font-size:.71rem;font-weight:700;color:#ea580c;margin-bottom:3px}
+.combo-bar{width:100%;height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden}
 .combo-fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .1s}
-.click-btn{width:155px;height:155px;border-radius:50%;border:6px solid #d22730;background:#fff8f0;font-size:82px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .08s;box-shadow:0 10px 25px rgba(210,39,48,.3);flex-shrink:0}
+.orbit-arena{position:relative;width:215px;height:215px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:auto 0}
+.orbit-ring{position:absolute;inset:8px;border-radius:50%;border:2px dashed rgba(148,163,184,.35);pointer-events:none}
+.sat-orbiter{position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px;font-size:21px;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 0 6px #38bdf8);animation:orbitSpin 7s linear infinite}
+@keyframes orbitSpin{from{transform:rotate(var(--deg)) translateX(96px) rotate(calc(-1*var(--deg)))}to{transform:rotate(calc(var(--deg) + 360deg)) translateX(96px) rotate(calc(-1*(var(--deg) + 360deg)))}}
+.click-btn{width:142px;height:142px;border-radius:50%;border:6px solid #d22730;background:#fff8f0;font-size:74px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .08s,box-shadow .3s,border-color .3s;box-shadow:0 10px 25px rgba(210,39,48,.3);position:relative;z-index:2}
 .click-btn:hover{transform:scale(1.04)}.click-btn:active{transform:scale(.92)}
-.shop-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:2px solid rgba(148,163,184,.3);padding-bottom:8px;flex-shrink:0;gap:4px;flex-wrap:wrap}
-.shop-title{font-size:1.02rem;color:#222;white-space:nowrap}
-.auto-skin-btn{padding:5px 8px;border-radius:9px;border:2px solid #cbd5e1;background:#f8fafc;font-size:.7rem;font-weight:800;color:#334155;cursor:pointer;white-space:nowrap}
+.click-btn.core-1{border-color:#f97316!important;background:radial-gradient(circle,#fff7ed,#fed7aa)!important;box-shadow:0 0 28px #f97316,0 0 55px rgba(234,88,12,.5)!important}
+.click-btn.core-2{border-color:#06b6d4!important;background:radial-gradient(circle,#ecfeff,#a5f3fc)!important;box-shadow:0 0 32px #06b6d4,0 0 65px rgba(56,189,248,.65)!important}
+.click-btn.core-3{border-color:#a855f7!important;background:radial-gradient(circle,#faf5ff,#d8b4fe)!important;box-shadow:0 0 38px #a855f7,0 0 75px rgba(168,85,247,.75)!important}
+.click-btn.core-4{border-color:#fbbf24!important;background:radial-gradient(circle,#000 45%,#78350f 80%,#f59e0b 100%)!important;box-shadow:0 0 42px #fbbf24,0 0 85px #ea580c!important}
+.shockwave{position:fixed;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #38bdf8;pointer-events:none;z-index:550;animation:waveOut .55s ease-out forwards}
+@keyframes waveOut{0%{transform:scale(.4);opacity:.95}100%{transform:scale(4.2);opacity:0}}
+.aura-spark{position:fixed;font-size:18px;pointer-events:none;z-index:560;animation:sparkFly .75s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+.shop-header{width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;border-bottom:2px solid rgba(148,163,184,.3);padding-bottom:8px;flex-shrink:0}
+.shop-top-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.shop-title{font-size:.98rem;color:#222;white-space:nowrap}
+.auto-skin-btn{padding:5px 8px;border-radius:9px;border:2px solid #cbd5e1;background:#f8fafc;font-size:.69rem;font-weight:800;color:#334155;cursor:pointer;white-space:nowrap}
 .auto-skin-btn.ready{border-color:#d22730;background:#fff1f2;color:#d22730}
 .auto-skin-btn.on{border-color:#009739;background:#009739;color:#fff}
 .auto-skin-btn.off{border-color:#64748b;background:#64748b;color:#fff}
-.tabs{display:flex;gap:3px;flex-wrap:wrap}
-.tab-btn{padding:4px 6px;border-radius:8px;border:2px solid #e2e8f0;background:#f8fafc;font-size:.7rem;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%}
+.tab-btn{padding:5px 4px;border-radius:8px;border:2px solid #e2e8f0;background:#f8fafc;font-size:.68rem;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .tab-btn.active{background:#009739;border-color:#009739;color:#fff}
 .bulk-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:rgba(241,245,249,.85);padding:5px 10px;border-radius:10px;flex-shrink:0}
-.bulk-bar span{font-size:.76rem;font-weight:700;color:#475569}
+.bulk-bar span{font-size:.75rem;font-weight:700;color:#475569}
 .bulk-btns{display:flex;gap:4px}
-.bulk-btn{padding:3px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;font-size:.74rem;font-weight:800;cursor:pointer;color:#334155}
+.bulk-btn{padding:3px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;font-size:.73rem;font-weight:800;cursor:pointer;color:#334155}
 .bulk-btn.active{background:#d22730;color:#fff;border-color:#d22730}
 .scroll-list{width:100%;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:5px}
 .scroll-list::-webkit-scrollbar{width:6px}
@@ -68,25 +88,42 @@ h1{font-size:1.32rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow
 .upg.gal-item{border-color:#f472b6;background:#500724;color:#fff}
 .upg.gal-item:hover:not(.disabled){background:#701a3c;border-color:#f9a8d4}
 .upg.gal-item h3{color:#fce7f3}.upg.gal-item p{color:#f9a8d4}
+.upg.div-item{border-color:#fde047;background:#3b0764;color:#fff}
+.upg.div-item:hover:not(.disabled){background:#581c87;border-color:#fef08a}
+.upg.div-item h3{color:#fef9c3}.upg.div-item p{color:#fde047}
+.upg.tal-item{border-color:#34d399;background:#ecfdf5}
+.upg.sat-item{border-color:#38bdf8;background:#f0f9ff}
+.upg.core-item{border-color:#f43f5e;background:#fff1f2}
 .upg.active-skin,.upg.ach-done{border-color:#009739;background:#e6f9ed}
+.upg.ach-eq{border-color:#eab308;background:#fefce8;box-shadow:0 0 10px rgba(234,179,8,.35)}
 .upg-text{flex:1;min-width:0}
 .skin-left{display:flex;align-items:center;gap:9px;flex:1;min-width:0}.skin-icon{font-size:1.85rem;line-height:1;flex-shrink:0}
-.upg h3{font-size:.86rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.upg p{font-size:.72rem;color:#009739;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
-.upg.reb-item p{color:#7e22ce}.upg.sup-item p{color:#c2410c}
-.cost{background:#d22730;color:#fff;font-weight:700;padding:5px 8px;border-radius:8px;font-size:.76rem;white-space:nowrap;flex-shrink:0;min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
-.cost.owned{background:#009739}.cost.reb-c{background:#7b2cbf}.cost.sup-c{background:#ea580c}.cost.cos-c{background:#4f46e5}.cost.gal-c{background:#db2777}
+.upg h3{font-size:.84rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upg p{font-size:.7rem;color:#009739;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.upg.reb-item p{color:#7e22ce}.upg.sup-item p{color:#c2410c}.upg.sat-item p{color:#0284c7}.upg.core-item p{color:#e11d48}
+.cost{background:#d22730;color:#fff;font-weight:700;padding:5px 8px;border-radius:8px;font-size:.74rem;white-space:nowrap;flex-shrink:0;min-width:86px;text-align:center;font-variant-numeric:tabular-nums}
+.cost.owned{background:#009739}.cost.eq-c{background:#eab308;color:#222}.cost.reb-c{background:#7b2cbf}.cost.sup-c{background:#ea580c}.cost.cos-c{background:#4f46e5}.cost.gal-c{background:#db2777}.cost.div-c{background:#ca8a04;color:#fff}.cost.tal-c{background:#059669}.cost.sat-c{background:#0284c7}.cost.core-c{background:#e11d48}
+.advent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.adv-cell{background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s}
+.adv-cell.ready{border-color:#16a34a;background:#dcfce7;animation:pulse 1.4s infinite}
+.adv-cell.claimed{border-color:#94a3b8;background:#e2e8f0;opacity:.65;cursor:default}
+.adv-cell.locked{opacity:.5;cursor:not-allowed}
+.adv-day{font-size:.72rem;font-weight:800;color:#1e293b}.adv-ico{font-size:1.5rem}.adv-rew{font-size:.66rem;font-weight:700;color:#059669}
+.equip-bar{background:rgba(254,249,195,.9);border:2px solid #eab308;border-radius:10px;padding:7px 10px;font-size:.75rem;font-weight:800;color:#854d0e;text-align:center;margin-bottom:4px}
 body.theme-dark .card{background:rgba(15,23,42,.92);border:2px solid rgba(129,140,248,.45);box-shadow:0 12px 35px rgba(0,0,0,.65);color:#f8fafc}
 body.theme-dark h1,body.theme-dark .shop-title{color:#f8fafc}
 body.theme-dark .score{color:#38bdf8;text-shadow:0 0 15px rgba(56,189,248,.5)}
 body.theme-dark .stats-sub{color:#4ade80}
 body.theme-dark .quest-box,body.theme-dark .bulk-bar{background:rgba(30,41,59,.9);border-color:#475569}
 body.theme-dark .quest-title,body.theme-dark .bulk-bar span{color:#f1f5f9}
-body.theme-dark .upg{background:rgba(30,41,59,.88);border-color:#334155}
+body.theme-dark .tab-btn{background:rgba(30,41,59,.9);border-color:#475569;color:#e2e8f0}
+body.theme-dark .tab-btn.active{background:#009739;border-color:#009739;color:#fff}
+body.theme-dark .upg,body.theme-dark .adv-cell{background:rgba(30,41,59,.88);border-color:#334155;color:#f8fafc}
 body.theme-dark .upg:hover:not(.disabled){background:rgba(51,65,85,.95);border-color:#38bdf8}
-body.theme-dark .upg h3{color:#f8fafc}
+body.theme-dark .upg h3,body.theme-dark .adv-day{color:#f8fafc}
 body.theme-dark .upg p{color:#38bdf8}
-body.theme-dark .upg.active-skin,body.theme-dark .upg.ach-done{background:rgba(6,78,59,.75);border-color:#10b981}
+body.theme-dark .upg.active-skin,body.theme-dark .upg.ach-done,body.theme-dark .adv-cell.ready{background:rgba(6,78,59,.75);border-color:#10b981}
+body.theme-dark .upg.ach-eq{background:rgba(113,63,18,.75);border-color:#facc15}
 body.theme-dark .click-btn{background:#0f172a;border-color:#818cf8;box-shadow:0 0 30px rgba(129,140,248,.5)}
 body.theme-ton .card{background:radial-gradient(circle at top,#1e1b4b,#090d16);border:2px solid #f59e0b;box-shadow:0 0 40px rgba(245,158,11,.35)}
 body.theme-ton .score{color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,.7)}
@@ -94,26 +131,31 @@ body.theme-ton .click-btn{background:#000;border-color:#f59e0b;box-shadow:0 0 35
 @keyframes floatPlanet{0%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.04)}}
 .ton-ring{position:absolute;width:540px;height:540px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#000 32%,#f59e0b 36%,#ea580c 44%,rgba(124,58,237,.35) 58%,transparent 72%);box-shadow:0 0 90px #f59e0b;animation:spinHole 20s linear infinite}
 @keyframes spinHole{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
-.float{position:fixed;font-weight:800;font-size:1.35rem;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;animation:up .8s ease-out forwards;z-index:100}
+.float{position:fixed;font-weight:800;font-size:1.35rem;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;animation:up .8s ease-out forwards;z-index:600}
 .float.crit{color:#fde047;font-size:1.85rem;text-shadow:0 0 10px #ea580c}
 @keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-75px)}}
 .bonus-drop{position:fixed;font-size:48px;cursor:pointer;z-index:300;filter:drop-shadow(0 0 12px #facc15);animation:flyAcross 9s linear forwards}
 @keyframes flyAcross{0%{left:-60px;transform:rotate(0deg)}100%{left:105vw;transform:rotate(360deg)}}
-.toast{position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;padding:12px 18px;border-radius:14px;font-size:.86rem;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:400;border-left:5px solid #22c55e;animation:slideIn .3s ease}
+.toast{position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;padding:12px 18px;border-radius:14px;font-size:.86rem;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:700;border-left:5px solid #22c55e;animation:slideIn .3s ease}
 @keyframes slideIn{from{transform:translateX(120%)}to{transform:translateX(0)}}
 .reset{margin-top:auto;background:none;border:none;color:#888;font-size:.72rem;cursor:pointer;text-decoration:underline}
 .reset:hover{color:#d22730}
 </style>
 </head>
 <body>
+<div class="top-controls">
+<button class="hide-ui-btn" id="soundBtn">🔊 Звук: ВКЛ</button>
 <button class="hide-ui-btn" id="hideUiBtn">👁️ Скрыть меню</button>
+</div>
 <div class="bg-fx" id="bgFx"></div>
 <div class="ornament" id="ornamentBar"></div>
 <div class="container">
 <div class="card">
 <div class="shop-header">
+<div class="shop-top-row">
 <h2 class="shop-title">🎭 Эмодзи</h2>
 <button class="auto-skin-btn" id="autoSkinBtn">🤖 Авто: 1.00 Млн 💀</button>
+</div>
 </div>
 <div class="scroll-list" id="skinsList"></div>
 </div>
@@ -122,12 +164,14 @@ body.theme-ton .click-btn{background:#000;border-color:#f59e0b;box-shadow:0 0 35
 <h1 id="countryTitle">🇧🇾 Беларусь-Кликер</h1>
 <button class="wheel-btn free" id="wheelBtn">🎰 Рулетка (Бесплатно!)</button>
 </div>
+<button class="meteor-btn" id="meteorBtn">☄️ Метеоритный дождь! (Нажми!)</button>
 <div class="badges">
 <div class="rebirth-badge">Реб: <span id="rebCount">0</span></div>
 <div class="super-badge">Супер: <span id="supCount">0</span></div>
 <div class="cosmic-badge">🌙 Космос: <span id="cosCount">0</span></div>
 <div class="gal-badge">🌌 Галакт: <span id="galCount">0</span></div>
-<div class="ach-badge">🏆 <span id="achCount">0</span>/24</div>
+<div class="tp-badge">🌳 Таланты: <span id="tpCount">0</span></div>
+<div class="ach-badge" id="achBadgeBtn" title="Нажми, чтобы надеть ачивки">🏆 <span id="achCount">0</span>/24</div>
 <div class="total-badge">Множ: x<span id="globMult">1</span></div>
 </div>
 <div class="score" id="score">0</div>
@@ -143,19 +187,27 @@ body.theme-ton .click-btn{background:#000;border-color:#f59e0b;box-shadow:0 0 35
 <div class="combo-label" id="comboTxt">🔥 Комбо: 0% (Нажми быстро для x2 Ярости!)</div>
 <div class="combo-bar"><div class="combo-fill" id="comboFill"></div></div>
 </div>
+<div class="orbit-arena" id="orbitArena">
+<div class="orbit-ring"></div>
 <button class="click-btn" id="clickBtn">💀</button>
+</div>
 <button class="reset" id="resetBtn">Полный сброс игры</button>
 </div>
 <div class="card">
 <div class="shop-header">
+<div class="shop-top-row">
 <h2 class="shop-title">🛒 Меню</h2>
 <button class="auto-skin-btn" id="autoUpgBtn">⚙️ Авто: 1.00 Млрд 💀</button>
+</div>
 <div class="tabs">
 <button class="tab-btn active" id="tabClick">👆 Клик</button>
 <button class="tab-btn" id="tabAuto">🤖 Авто</button>
+<button class="tab-btn" id="tabCore">✨ Ядро</button>
+<button class="tab-btn" id="tabSat">🛸 Спутники</button>
+<button class="tab-btn" id="tabTal">🌳 Таланты</button>
 <button class="tab-btn" id="tabReb">🔄 Ребирт</button>
 <button class="tab-btn" id="tabBg">🌌 Фоны</button>
-<button class="tab-btn" id="tabAch">🏆 Ачивки</button>
+<button class="tab-btn" id="tabAdv">🎄 Адвент</button>
 </div>
 </div>
 <div class="bulk-bar" id="bulkBar">
@@ -173,7 +225,7 @@ body.theme-ton .click-btn{background:#000;border-color:#f59e0b;box-shadow:0 0 35
 function fmt(n){
 if(!isFinite(n))return '∞';
 if(n<1e6)return Math.floor(n).toLocaleString('ru-RU');
-const s=['','','Млн','Млрд','Трлн','Квдр','Квнт','Скст','Сптл','Октл','Нонл','Децл','Ундц','Дуодц','Тредц','Кватт','Квинк','Сексд','Септд','Октд','Новемд','Вигинт','Унвиг','Дуовиг','Тревиг','Кватвиг','Квинвиг'];
+const s=['','','Млн','Млрд','Трлн','Квдр','Квнт','Скст','Сптл','Октл','Нонл','Децл','Ундц','Дуодц','Тредц','Кватт','Квинк','Сексд','Септд','Октд','Новемд','Вигинт','Унвиг','Дуовиг','Тревиг','Кватвиг','Квинвиг','Сексвиг','Септвиг','Октвиг','Новемвиг','Тригинт'];
 const e=Math.floor(Math.log10(n)/3);
 return e<s.length?(n/Math.pow(10,e*3)).toFixed(2)+' '+s[e]:n.toExponential(2);
 }
@@ -207,7 +259,12 @@ const bgThemes=[
 {id:'pulsar',icon:'⚡',name:'Двойной Пульсар',mult:15000,cost:1e41,cls:'theme-dark',bg:starsBg+'radial-gradient(circle at center,#0284c7,#020617 85%)',fx:'<div class="ton-ring" style="filter:hue-rotate(175deg)"></div>'},
 {id:'ton618',icon:'🕳️',name:'Сверхмассивный Квазар TON 618',mult:50000,cost:1e45,cls:'theme-dark theme-ton',bg:starsBg+'radial-gradient(circle at center,#451a03,#000 80%)',fx:'<div class="ton-ring"></div><div style="position:absolute;top:50%;left:50%;width:210px;height:210px;transform:translate(-50%,-50%);border-radius:50%;background:#000;box-shadow:0 0 45px #fbbf24,0 0 90px #ea580c"></div>'},
 {id:'gargantua',icon:'🌠',name:'TON 618 над Планетой (Гаргантюа)',mult:250000,cost:1e50,cls:'theme-dark theme-ton',bg:starsBg+'radial-gradient(circle at 40% 35%,#1e1b4b,#020617 75%,#000 100%)',fx:gargantuaFx},
-{id:'multiverse',icon:'♾️',name:'Ядро Мультивселенной',mult:1000000,cost:1e56,cls:'theme-dark theme-ton',bg:starsBg+'conic-gradient(from 45deg at 50% 50%,#311042,#0f172a,#1e1b4b,#4c1d95,#311042)',fx:'<div class="ton-ring" style="filter:hue-rotate(210deg)"></div>'}
+{id:'multiverse',icon:'♾️',name:'Ядро Мультивселенной',mult:1000000,cost:1e56,cls:'theme-dark theme-ton',bg:starsBg+'conic-gradient(from 45deg at 50% 50%,#311042,#0f172a,#1e1b4b,#4c1d95,#311042)',fx:'<div class="ton-ring" style="filter:hue-rotate(210deg)"></div>'},
+{id:'nebula',icon:'🌸',name:'Туманность Столпы Творения',mult:5000000,cost:1e62,cls:'theme-dark',bg:starsBg+'radial-gradient(circle at 30% 40%,#be185d,#4c1d95 45%,#020617 90%)',fx:pObj('#f9a8d4','#db2777','#500724',470,'')},
+{id:'whitehole',icon:'🤍',name:'Ослепительная Белая Дыра',mult:25000000,cost:1e68,cls:'theme-dark',bg:starsBg+'radial-gradient(circle at center,#e0f2fe,#0284c7 35%,#020617 85%)',fx:'<div style="position:absolute;top:50%;left:50%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,#bae6fd 45%,transparent 75%);box-shadow:0 0 120px #fff,0 0 180px #38bdf8;animation:pulse 3s infinite"></div>'},
+{id:'darkdim',icon:'🔮',name:'Измерение Тёмной Материи',mult:100000000,cost:1e74,cls:'theme-dark',bg:starsBg+'radial-gradient(circle at center,#581c87,#090d16 80%)',fx:'<div class="ton-ring" style="filter:hue-rotate(265deg)"></div>'},
+{id:'bigbang',icon:'💥',name:'Сердце Большого Взрыва',mult:400000000,cost:1e80,cls:'theme-dark theme-ton',bg:starsBg+'radial-gradient(circle at center,#fef08a,#ea580c 40%,#450a0a 85%)',fx:'<div style="position:absolute;top:50%;left:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,#fde047 35%,#f97316 65%,transparent 90%);box-shadow:0 0 150px #fbbf24;animation:pulse 2.5s infinite"></div>'},
+{id:'infinityedge',icon:'👑',name:'Край Бесконечности',mult:1000000000,cost:1e88,cls:'theme-dark theme-ton',bg:starsBg+'conic-gradient(from 0deg at 50% 50%,#78350f,#311042,#1e3a8a,#78350f)',fx:'<div class="ton-ring" style="filter:hue-rotate(45deg)"></div><div style="position:absolute;top:50%;left:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:#000;box-shadow:0 0 60px #fde047"></div>'}
 ];
 const skins=[
 ['💀','Череп',1,0],['😈','Чёртик',1.5,1200],['🦊','Хитрый Лис',2.5,5000],['👹','Демон Они',4,18000],['🐺','Альфа-Волк',6,60000],
@@ -219,8 +276,55 @@ const skins=[
 ['🔱','Трезубец Посейдона',22000,9e19],['🗿','Древний Идол',32000,4e20],['🌋','Вулкан Хаоса',48000,1.8e21],['🧬','Код Жизни',72000,8e21],['🌠','Падающая Звезда',110000,3.5e22],
 ['🛸','Флот Пришельцев',165000,1.5e23],['🐉','Небесный Дракон',250000,7e23],['🌟','Пульсар',380000,3.2e24],['⚛️','Квантовый Бог',750000,1.5e25],['💠','Омега-Кристалл',1500000,7.5e25],
 ['🌓','Лунный Страж',3e6,3.5e26],['☄️','Космический Титан',6e6,1.6e27],['🪐','Властелин Колец',1.2e7,7.5e27],['🌌','Туманность Ориона',2.5e7,3.5e28],['✨','Звёздная Пыль',5e7,1.6e29],
-['🌞','Гипергигант',1e8,7.5e29],['🕳️','Сингулярность X',2.5e8,3.5e30],['🌠','Сверхновая Омега',6e8,1.6e31],['👁️‍🗨️','Всевидящее Око',1.5e9,7.5e31],['🔱','Создатель Космоса',5e9,4e32]
+['🌞','Гипергигант',1e8,7.5e29],['🕳️','Сингулярность X',2.5e8,3.5e30],['🌠','Сверхновая Омега',6e8,1.6e31],['👁️‍🗨️','Всевидящее Око',1.5e9,7.5e31],['🔱','Создатель Космоса',5e9,4e32],
+['⏳','Хранитель Времени',1.5e10,2e34],['👼','Серафим Света',4.5e10,1e36],['🦹','Тёмный Властелин',1.4e11,5e37],['🐲','Квантовый Дракон',4.2e11,2.5e39],['🌟','Император Звёзд',1.3e12,1.2e41],
+['🌀','Владыка Вихря',4e12,6e42],['💎','Сердце Вселенной',1.2e13,3e44],['🔥','Пламя Творения',3.6e13,1.5e46],['👁️','Око Вечности',1.1e14,7.5e47],['🌌','Архитектор Миров',3.3e14,4e49],
+['⚡','Гнев Небес',1e15,2e51],['🪐','Повелитель Орбит',3e15,1e53],['☄️','Абсолютная Комета',9e15,5e54],['💠','Кристалл Бесконечности',2.7e16,2.5e56],['👑','Бог Мультивселенной',1e17,1e58]
 ].map(x=>({icon:x[0],name:x[1],mult:x[2],cost:x[3]}));
+const coreEvols=[
+{lvl:0,icon:'⚪',name:'Обычное Ядро',desc:'Базовая кнопка клика',mult:1,cost:0},
+{lvl:1,icon:'🔥',name:'Огненное Кольцо',desc:'Пылающая рамка и x5 к силе клика',mult:5,cost:1e9},
+{lvl:2,icon:'💠',name:'Неоновая Плазма',desc:'Электрический щит и x35 к силе клика',mult:35,cost:1e18},
+{lvl:3,icon:'⚛️',name:'Квантовый Реактор',desc:'Фиолетовый синтез и x250 к силе клика',mult:250,cost:1e30},
+{lvl:4,icon:'🕳️',name:'Сингулярность TON 618',desc:'Чёрная дыра и x2 500 к силе клика',mult:2500,cost:1e46}
+];
+
+const auraList=[
+{id:'none',icon:'🚫',name:'Без ауры',desc:'Стандартный клик без эффектов',color:'',sparks:[],cost:0},
+{id:'spark',icon:'✨',name:'Звёздная Пыль',desc:'Золотые ударные волны и звёздочки',color:'#fde047',sparks:['✨','⭐'],cost:5e6},
+{id:'bolt',icon:'⚡',name:'Разряд Молнии',desc:'Голубые волны и разряды тока',color:'#38bdf8',sparks:['⚡','💠'],cost:1e13},
+{id:'fire',icon:'🔥',name:'Адское Пламя',desc:'Огненные волны и языки пламени',color:'#f97316',sparks:['🔥','💥'],cost:1e21},
+{id:'skull',icon:'💀',name:'Рой Черепов',desc:'Алые волны и мини-черепа при клике',color:'#ef4444',sparks:['💀','👾'],cost:1e32},
+{id:'void',icon:'🌌',name:'Вихрь Бездны',desc:'Фиолетовые волны и тёмная материя',color:'#a855f7',sparks:['🌌','🔮','⚛️'],cost:1e45}
+];
+
+const satData=[
+{id:'luna',icon:'🛰️',name:'Спутник Луноход',desc:'Даёт +3x к автоклику и 1 авто-выстрел в 2 сек',mult:3,cost:1e7},
+{id:'voyager',icon:'🛸',name:'Зонд «Вояджер-1»',desc:'Автоматически ловит все подарки 🎁 и +15x доход',mult:15,cost:1e12},
+{id:'webb',icon:'🔭',name:'Телескоп «Уэбб»',desc:'Удваивает шанс крита клика и даёт +100x доход',mult:100,cost:1e18},
+{id:'dstar',icon:'🌑',name:'Звезда Смерти',desc:'Мощный лазер: +1 000x к доходу и авто-выстрелам',mult:1000,cost:1e25},
+{id:'tondrone',icon:'🕳️',name:'Дрон TON 618',desc:'Искажает время: +25 000x к общему доходу',mult:25000,cost:1e35},
+{id:'core',icon:'⚛️',name:'Ядро Галактики',desc:'Абсолютный спутник: +1 000 000x ко всему доходу',mult:1000000,cost:1e48}
+];
+
+const talData=[
+{id:'t_click',icon:'👆',name:'Путь Берсерка',desc:'+100% к силе клика за уровень',max:25,cost:1},
+{id:'t_auto',icon:'🤖',name:'Путь Инженера',desc:'+100% к доходу авто-ботов за уровень',max:25,cost:1},
+{id:'t_crit',icon:'💥',name:'Мастер Крита',desc:'+2% шанса крита и +1x к крит-урону за ур.',max:15,cost:2},
+{id:'t_wheel',icon:'🎰',name:'Любимец Фортуны',desc:'Откат рулетки быстрее на -10 сек за уровень',max:12,cost:2},
+{id:'t_sat',icon:'🛸',name:'Командир Флота',desc:'+150% к бонусу всех спутников за уровень',max:20,cost:3},
+{id:'t_quest',icon:'📜',name:'Охотник за Наградами',desc:'+100% к награде за все квесты за уровень',max:20,cost:2}
+];
+
+const advRewards=[
+{ico:'💀',txt:'+10 000 💀',t:'score',v:10000},{ico:'🌳',txt:'+2 Таланта',t:'tp',v:2},{ico:'🎰',txt:'Бафф x10 (1м)',t:'buff',v:60},{ico:'🔄',txt:'+2 Ребирта',t:'reb',v:2},
+{ico:'🌳',txt:'+3 Таланта',t:'tp',v:3},{ico:'☄️',txt:'Метеориты!',t:'meteor',v:1},{ico:'💀',txt:'x500 Кликов',t:'clickx',v:500},{ico:'🌳',txt:'+5 Талантов',t:'tp',v:5},
+{ico:'🔄',txt:'+5 Ребиртов',t:'reb',v:5},{ico:'🎰',txt:'Бафф x10 (2м)',t:'buff',v:120},{ico:'🌳',txt:'+7 Талантов',t:'tp',v:7},{ico:'☄️',txt:'Метеориты!',t:'meteor',v:1},
+{ico:'💀',txt:'x2000 Кликов',t:'clickx',v:2000},{ico:'🌳',txt:'+10 Талантов',t:'tp',v:10},{ico:'🔄',txt:'+10 Ребиртов',t:'reb',v:10},{ico:'🎰',txt:'Бафф x10 (3м)',t:'buff',v:180},
+{ico:'🌳',txt:'+15 Талантов',t:'tp',v:15},{ico:'☄️',txt:'Метеориты!',t:'meteor',v:1},{ico:'💀',txt:'x10000 Кликов',t:'clickx',v:10000},{ico:'🌳',txt:'+20 Талантов',t:'tp',v:20},
+{ico:'🔄',txt:'+25 Ребиртов',t:'reb',v:25},{ico:'🎰',txt:'Бафф x10 (5м)',t:'buff',v:300},{ico:'☄️',txt:'Мега-дождь!',t:'meteor',v:1},{ico:'👑',txt:'+50 Талантов!',t:'tp',v:50}
+];
+
 const baseClickUpgs=[
 ['Тёмный эликсир',1,15],['Титановый палец',3,90],['Костяной кастет',10,450],['Неоновый череп',35,2200],['Ядерный импульс',120,10000],
 ['Кибер-перчатка',400,45000],['Плазменный реактор',1400,220000],['Тёмная материя',5000,1600000],['Квантовый разлом',18000,7500000],['Повелитель Тьмы',65000,35000000],
@@ -254,7 +358,7 @@ const achsData=[
 {id:'sk5',name:'Модник',desc:'Открыть 5 скинов эмодзи',bonus:200,check:s=>s.ownedSkins.length>=5},
 {id:'sk15',name:'Коллекционер',desc:'Открыть 15 скинов эмодзи',bonus:260,check:s=>s.ownedSkins.length>=15},
 {id:'sk30',name:'Повелитель лиц',desc:'Открыть 30 скинов эмодзи',bonus:400,check:s=>s.ownedSkins.length>=30},
-{id:'sk50',name:'Абсолютный Сборщик',desc:'Открыть все 50 скинов эмодзи',bonus:800,check:s=>s.ownedSkins.length>=50},
+{id:'sk65',name:'Абсолютный Сборщик',desc:'Открыть все 65 скинов эмодзи',bonus:1000,check:s=>s.ownedSkins.length>=65},
 {id:'r1',name:'Новая жизнь',desc:'Сделать 1 перерождение',bonus:330,check:s=>s.rebirths>=1},
 {id:'r25',name:'Ветеран ребиртов',desc:'Сделать 25 перерождений',bonus:550,check:s=>s.rebirths>=25},
 {id:'sup1',name:'Путешественник',desc:'Сделать 1 супер-перерождение',bonus:410,check:s=>s.superReb>=1},
@@ -263,44 +367,145 @@ const achsData=[
 {id:'gal1',name:'Покоритель Галактик',desc:'Сделать Галактический ребирт',bonus:3000,check:s=>s.galacticReb>=1},
 {id:'bg_ton',name:'Поглотитель света',desc:'Купить фон Квазар TON 618',bonus:5000,check:s=>s.ownedBgs.includes(10)||s.ownedBgs.includes(11)}
 ];
-const def={score:0,click:1,totalClicks:0,critClickLvl:0,critClickCost:2500,autoBots:0,botCost:500,speedLvl:0,speedCost:1500,chipLvl:0,chipCost:3000,critLvl:0,critCost:5000,factoryLvl:0,factoryCost:25000,aiMultLvl:0,aiMultCost:75000,rebirths:0,rebCost:50000,multiRebLvl:0,multiRebCost:150000,startBoostLvl:0,startBoostCost:100000,rebDiscountLvl:0,rebDiscountCost:250000,startBotsLvl:0,startBotsCost:400000,superPowerLvl:0,superPowerCost:2000000,cosPowerLvl:0,cosPowerCost:1e32,tycoonLvl:0,tycoonCost:1e36,superReb:0,supCost:500000,cosmicReb:0,cosmicCost:1e30,galacticReb:0,galacticCost:1e45,multiverseReb:0,multiverseCost:1e60,activeSkin:0,ownedSkins:[0],activeBg:0,ownedBgs:[0],autoSkinUnlocked:false,autoSkinOn:false,autoUpgUnlocked:false,autoUpgOn:false,unlockedAchs:[],questIdx:0,qProg:0,lastSpin:0,lastSeen:Date.now(),upgs:JSON.parse(JSON.stringify(baseClickUpgs))};
-let st=JSON.parse(localStorage.getItem('bySkullV33'))||JSON.parse(JSON.stringify(def));
+
+const def={score:0,click:1,totalClicks:0,critClickLvl:0,critClickCost:2500,autoBots:0,botCost:500,speedLvl:0,speedCost:1500,chipLvl:0,chipCost:3000,critLvl:0,critCost:5000,factoryLvl:0,factoryCost:25000,aiMultLvl:0,aiMultCost:75000,rebirths:0,rebCost:50000,multiRebLvl:0,multiRebCost:150000,startBoostLvl:0,startBoostCost:100000,rebDiscountLvl:0,rebDiscountCost:250000,startBotsLvl:0,startBotsCost:400000,superPowerLvl:0,superPowerCost:2000000,cosPowerLvl:0,cosPowerCost:1e32,tycoonLvl:0,tycoonCost:1e36,galMultLvl:0,galMultCost:1e50,superReb:0,supCost:500000,cosmicReb:0,cosmicCost:1e30,galacticReb:0,galacticCost:1e45,multiverseReb:0,multiverseCost:1e60,hyperReb:0,hyperCost:1e75,divineReb:0,divineCost:1e90,absReb:0,absCost:1e105,activeSkin:0,ownedSkins:[0],activeBg:0,ownedBgs:[0],coreLvl:0,activeAura:0,ownedAuras:[0],ownedSats:[],talPts:0,tals:{},soundOn:true,autoSkinUnlocked:false,autoSkinOn:false,autoUpgUnlocked:false,autoUpgOn:false,unlockedAchs:[],eqAchs:[],advClaimed:[],advStart:Date.now(),questIdx:0,qProg:0,lastSpin:0,lastSeen:Date.now(),upgs:JSON.parse(JSON.stringify(baseClickUpgs))};
+let st=JSON.parse(localStorage.getItem('bySkullV36'))||JSON.parse(JSON.stringify(def));
 if(!Array.isArray(st.ownedBgs)||!st.ownedBgs.length)st.ownedBgs=[0];
 if(!Array.isArray(st.ownedSkins)||!st.ownedSkins.length)st.ownedSkins=[0];
-if(typeof st.activeBg!=='number')st.activeBg=0;
-if(typeof st.galacticReb!=='number')st.galacticReb=0;
-if(typeof st.multiverseReb!=='number')st.multiverseReb=0;
-let currentTab='click',buyMode=1,comboVal=0,frenzyEnd=0,spinBuffEnd=0,appliedBgId='';
-const sEl=document.getElementById('score'),cEl=document.getElementById('cpc'),cpsEl=document.getElementById('cps'),btn=document.getElementById('clickBtn'),list=document.getElementById('upgradesList'),sList=document.getElementById('skinsList'),asBtn=document.getElementById('autoSkinBtn'),auBtn=document.getElementById('autoUpgBtn'),wBtn=document.getElementById('wheelBtn'),hBtn=document.getElementById('hideUiBtn');
+if(!Array.isArray(st.ownedAuras)||!st.ownedAuras.length)st.ownedAuras=[0];
+if(!Array.isArray(st.ownedSats))st.ownedSats=[];
+if(!Array.isArray(st.eqAchs))st.eqAchs=[];
+if(!Array.isArray(st.advClaimed))st.advClaimed=[];
+if(!st.advStart)st.advStart=Date.now();
+if(!st.tals||typeof st.tals!=='object')st.tals={};
+if(typeof st.soundOn!=='boolean')st.soundOn=true;
+if(typeof st.talPts!=='number')st.talPts=0;
+if(typeof st.coreLvl!=='number')st.coreLvl=0;
+if(typeof st.activeAura!=='number')st.activeAura=0;
+let currentTab='click',buyMode=1,comboVal=0,frenzyEnd=0,spinBuffEnd=0,appliedBgId='',lastSatCount=-1,meteorReady=true;
+const sEl=document.getElementById('score'),cEl=document.getElementById('cpc'),cpsEl=document.getElementById('cps'),btn=document.getElementById('clickBtn'),list=document.getElementById('upgradesList'),sList=document.getElementById('skinsList'),asBtn=document.getElementById('autoSkinBtn'),auBtn=document.getElementById('autoUpgBtn'),wBtn=document.getElementById('wheelBtn'),hBtn=document.getElementById('hideUiBtn'),sndBtn=document.getElementById('soundBtn'),metBtn=document.getElementById('meteorBtn');
+let audioCtx=null;
+function playSnd(type){
+if(!st.soundOn)return;
+try{
+if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==='suspended')audioCtx.resume();
+const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+o.connect(g);g.connect(audioCtx.destination);
+if(type==='click'){o.type='triangle';o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(140,t+0.06);g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.start(t);o.stop(t+0.06)}
+else if(type==='crit'){o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(880,t+0.12);g.gain.setValueAtTime(0.1,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.12);o.start(t);o.stop(t+0.12)}
+else if(type==='buy'){o.type='sine';o.frequency.setValueAtTime(580,t);o.frequency.setValueAtTime(780,t+0.05);g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.12);o.start(t);o.stop(t+0.12)}
+else if(type==='reb'){o.type='sine';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(780,t+0.35);g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.35)}
+}catch(e){}
+}
+function updSoundBtn(){sndBtn.textContent=st.soundOn?'🔊 Звук: ВКЛ':'🔇 Звук: ВЫКЛ';sndBtn.className='hide-ui-btn'+(st.soundOn?'':' muted')}
+updSoundBtn();
+sndBtn.onclick=()=>{st.soundOn=!st.soundOn;updSoundBtn();if(st.soundOn)playSnd('buy');save()};
 hBtn.onclick=()=>{const hid=document.body.classList.toggle('ui-hidden');hBtn.textContent=hid?'👁️ Вернуть меню':'👁️ Скрыть меню'};
-function save(){st.lastSeen=Date.now();localStorage.setItem('bySkullV33',JSON.stringify(st))}
+function save(){st.lastSeen=Date.now();localStorage.setItem('bySkullV36',JSON.stringify(st))}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4000)}
+
 function isFrenzy(){return Date.now()<frenzyEnd}
 function isSpinBuff(){return Date.now()<spinBuffEnd}
-function getAchMult(){let sum=0;achsData.forEach(a=>{if(st.unlockedAchs.includes(a.id))sum+=a.bonus});return 1+(sum/100)}
+function getTal(id){return st.tals[id]||0}
+function getAdvUnlockedDay(){return Math.min(24,Math.floor((Date.now()-st.advStart)/86400000)+1)}
+function getAchMult(){
+let sum=0;
+achsData.forEach(a=>{if(st.unlockedAchs.includes(a.id))sum+=a.bonus*(st.eqAchs.includes(a.id)?5:1)});
+return 1+(sum/100);
+}
+function getSatMult(){
+if(!st.ownedSats.length)return 1;
+let m=1;st.ownedSats.forEach(i=>{if(satData[i])m*=satData[i].mult});
+return m*(1+getTal('t_sat')*1.5);
+}
 function getGlobalMult(){
 const cosUnit=100000+((st.cosPowerLvl||0)*50000);
-const base=1+st.rebirths+(st.superReb*(5+st.superPowerLvl*3))+(st.cosmicReb*cosUnit)+((st.galacticReb||0)*1e8)+((st.multiverseReb||0)*1e12);
+const galAmp=Math.pow(3,st.galMultLvl||0);
+const base=1+st.rebirths+(st.superReb*(5+st.superPowerLvl*3))+(st.cosmicReb*cosUnit)+((st.galacticReb||0)*1e8*galAmp)+((st.multiverseReb||0)*1e12*galAmp)+((st.hyperReb||0)*1e16*galAmp)+((st.divineReb||0)*1e20*galAmp)+((st.absReb||0)*1e24*galAmp);
 const bgMult=bgThemes[st.activeBg]?bgThemes[st.activeBg].mult:1;
 const tycMult=Math.pow(2,st.tycoonLvl||0);
-return base*getAchMult()*bgMult*tycMult*(isFrenzy()?2:1);
+return base*getAchMult()*bgMult*tycMult*getSatMult()*(isFrenzy()?2:1);
 }
-function getClickGain(){return Math.round(st.click*getGlobalMult()*skins[st.activeSkin].mult*(isSpinBuff()?10:1))}
+function getCritChance(){return Math.min(85,5+st.critClickLvl*3+getTal('t_crit')*2+(st.ownedSats.includes(2)?10:0))}
+function getCritPower(){return 5+getTal('t_crit')}
+function getCoreMult(){return coreEvols[st.coreLvl]?coreEvols[st.coreLvl].mult:1}
+function getClickGain(){return Math.round(st.click*getCoreMult()*(1+getTal('t_click'))*getGlobalMult()*skins[st.activeSkin].mult*(isSpinBuff()?10:1))}
 function getTickMs(){return Math.max(100,1000-st.speedLvl*100)}
 function getAutoPerTick(){
 if(st.autoBots===0)return 0;
 const base=st.autoBots*(5+st.chipLvl*15+st.factoryLvl*120);
-return Math.round(base*(1+st.aiMultLvl*0.5)*getGlobalMult());
+return Math.round(base*(1+st.aiMultLvl*0.5)*(1+getTal('t_auto'))*getGlobalMult());
 }
+function getSpinCooldown(){return Math.max(30,180-getTal('t_wheel')*10)}
 function getRealRebCost(){return Math.max(5000,Math.round(st.rebCost*Math.pow(0.9,st.rebDiscountLvl)))}
 function getQuestData(){
 const idx=st.questIdx||0;
 const types=[{t:'click',name:'Сделай кликов',target:50+idx*40},{t:'bot',name:'Купи авто-ботов',target:2+Math.floor(idx/2)},{t:'gift',name:'Поймай подарков 🎁',target:1},{t:'spin',name:'Крутани рулетку 🎰',target:1}];
 const q=types[idx%types.length];
-const reward=Math.max(500*(idx+1),Math.round(getClickGain()*35+getAutoPerTick()*15));
+const reward=Math.max(500*(idx+1),Math.round((getClickGain()*35+getAutoPerTick()*15)*(1+getTal('t_quest'))));
 return{...q,reward,num:idx+1};
 }
 function addQuestProg(type,val=1){const q=getQuestData();if(q.t===type)st.qProg=Math.min(q.target,(st.qProg||0)+val)}
+
+function spawnClickAura(x,y){
+const au=auraList[st.activeAura]||auraList[0];
+if(!au||au.id==='none')return;
+const w=document.createElement('div');
+w.className='shockwave';w.style.left=x+'px';w.style.top=y+'px';w.style.borderColor=au.color;
+document.body.appendChild(w);setTimeout(()=>w.remove(),560);
+for(let i=0;i<5;i++){
+const sp=document.createElement('div');
+sp.className='aura-spark';
+sp.textContent=au.sparks[Math.floor(Math.random()*au.sparks.length)];
+const ang=(Math.PI*2/5)*i+(Math.random()*0.5),dist=45+Math.random()*35;
+sp.style.left=(x-8)+'px';sp.style.top=(y-8)+'px';
+sp.style.setProperty('--dx',Math.round(Math.cos(ang)*dist)+'px');
+sp.style.setProperty('--dy',Math.round(Math.sin(ang)*dist)+'px');
+document.body.appendChild(sp);setTimeout(()=>sp.remove(),760);
+}
+}
+function startMeteorShower(){
+meteorReady=false;metBtn.classList.remove('show');
+playSnd('reb');toast('☄️ МЕТЕОРИТНЫЙ ДОЖДЬ! Кликай по звёздам 15 секунд!');
+const icons=['☄️','🌟','💎','⭐'];
+let count=0;
+const iv=setInterval(()=>{
+count++;if(count>28){clearInterval(iv);return}
+const m=document.createElement('div');
+m.className='meteor-star';
+const isTp=Math.random()<0.18;
+m.textContent=isTp?'🌳':icons[Math.floor(Math.random()*icons.length)];
+m.style.left=(5+Math.random()*88)+'vw';
+const catchStar=e=>{
+if(m.dataset.hit)return;m.dataset.hit='1';
+if(isTp){st.talPts=(st.talPts||0)+1;toast('🌳 Пойман метеорит: +1 Очко Таланта!')}
+else{const gain=Math.max(getClickGain()*40,getAutoPerTick()*(1000/getTickMs())*8);st.score+=gain;
+const f=document.createElement('div');f.className='float crit';f.textContent='☄️ +'+fmt(gain);
+f.style.left=(e.clientX-15)+'px';f.style.top=(e.clientY-20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),800)}
+playSnd('crit');m.remove();save();updateHUD();
+};
+m.onmousedown=catchStar;m.onmouseover=catchStar;
+document.body.appendChild(m);setTimeout(()=>m.remove(),3300);
+},500);
+setTimeout(()=>{meteorReady=true;metBtn.classList.add('show')},90000);
+}
+metBtn.onclick=startMeteorShower;
+if(meteorReady)metBtn.classList.add('show');
+function renderOrbit(){
+if(lastSatCount===st.ownedSats.length)return;
+lastSatCount=st.ownedSats.length;
+const arena=document.getElementById('orbitArena');
+arena.querySelectorAll('.sat-orbiter').forEach(el=>el.remove());
+st.ownedSats.forEach((satIdx,idx)=>{
+const sat=satData[satIdx];if(!sat)return;
+const el=document.createElement('div');
+el.className='sat-orbiter';
+el.textContent=sat.icon;
+el.style.setProperty('--deg',(idx*(360/st.ownedSats.length))+'deg');
+arena.appendChild(el);
+});
+}
 function runAutoSkins(){
 if(!st.autoSkinUnlocked||!st.autoSkinOn)return false;
 let changed=false;
@@ -338,10 +543,12 @@ return{cnt:Math.max(1,cnt),tot:cnt===0?u.cost:tot,nextCost:c};
 }
 function checkAchs(){
 let added=false;
-achsData.forEach(a=>{if(!st.unlockedAchs.includes(a.id)&&a.check(st)){st.unlockedAchs.push(a.id);added=true;toast('🏆 Ачивка: '+a.name+' (+'+a.bonus+'% доход)!')}});
+achsData.forEach(a=>{if(!st.unlockedAchs.includes(a.id)&&a.check(st)){st.unlockedAchs.push(a.id);added=true;toast('🏆 Ачивка: '+a.name+'! Нажми на кубок 🏆 чтобы надеть!')}});
 if(added){save();renderLists()}
 }
+
 function updateHUD(){
+renderOrbit();
 const locIdx=(st.superReb+(st.cosmicReb*8)+((st.galacticReb||0)*4))%locations.length;
 const cObj=locations[locIdx],theme=bgThemes[st.activeBg]||bgThemes[0];
 document.body.className=(document.body.classList.contains('ui-hidden')?'ui-hidden ':'')+theme.cls;
@@ -357,7 +564,8 @@ document.querySelector('.container').style.marginLeft='0';
 if(appliedBgId!==theme.id){appliedBgId=theme.id;document.getElementById('bgFx').innerHTML=theme.fx}
 document.getElementById('countryTitle').textContent=cObj.name;
 document.getElementById('mainCard').className='card'+(isSpinBuff()?' spin-glow':(isFrenzy()?' frenzy-glow':''));
-const spinWait=Math.max(0,180-Math.floor((Date.now()-(st.lastSpin||0))/1000));
+btn.className='click-btn'+(st.coreLvl>0?' core-'+st.coreLvl:'');
+const spinWait=Math.max(0,getSpinCooldown()-Math.floor((Date.now()-(st.lastSpin||0))/1000));
 wBtn.textContent=spinWait===0?'🎰 Рулетка (Бесплатно!)':'🎰 Рулетка ('+spinWait+'с)';
 wBtn.className='wheel-btn'+(spinWait===0?' free':'');
 const q=getQuestData(),qp=Math.min(q.target,st.qProg||0);
@@ -374,12 +582,13 @@ const gm=getGlobalMult(),rc=getClickGain(),tickMs=getTickMs(),perTick=getAutoPer
 const cps=Math.round(perTick*(1000/tickMs)*(1+(st.critLvl*0.05)));
 btn.textContent=skins[st.activeSkin].icon;
 sEl.textContent=fmt(st.score);cEl.textContent=fmt(rc);cpsEl.textContent=fmt(cps);
-document.getElementById('critChanceTxt').textContent=5+st.critClickLvl*3;
+document.getElementById('critChanceTxt').textContent=getCritChance();
 document.getElementById('tickInfo').textContent=(tickMs/1000).toFixed(1);
 document.getElementById('rebCount').textContent=fmt(st.rebirths);
 document.getElementById('supCount').textContent=fmt(st.superReb);
 document.getElementById('cosCount').textContent=fmt(st.cosmicReb);
-document.getElementById('galCount').textContent=fmt((st.galacticReb||0)+(st.multiverseReb||0));
+document.getElementById('galCount').textContent=fmt((st.galacticReb||0)+(st.multiverseReb||0)+(st.hyperReb||0)+(st.divineReb||0)+(st.absReb||0));
+document.getElementById('tpCount').textContent=fmt(st.talPts||0);
 document.getElementById('achCount').textContent=st.unlockedAchs.length;
 document.getElementById('globMult').textContent=fmt(gm);
 document.getElementById('bulkBar').style.display=currentTab==='click'?'flex':'none';
@@ -405,53 +614,131 @@ const ow=st.ownedSkins.includes(i),act=st.activeSkin===i,sd=document.createEleme
 sd.className='upg'+(act?' active-skin':(!ow&&st.score<sk.cost?' disabled':''));
 if(!ow)sd.dataset.req=sk.cost;
 sd.innerHTML='<div class="skin-left"><span class="skin-icon">'+sk.icon+'</span><div class="upg-text"><h3>'+sk.name+'</h3><p>Клик x'+fmt(sk.mult)+'</p></div></div><div class="cost '+(ow?'owned':'')+'">'+(act?'Выбрано':(ow?'Надеть':fmt(sk.cost)+' 💀'))+'</div>';
-sd.onclick=()=>{if(ow){st.activeSkin=i;save();render()}else if(st.score>=sk.cost){st.score-=sk.cost;st.ownedSkins.push(i);st.activeSkin=i;checkAchs();save();render()}};
+sd.onclick=()=>{if(ow){st.activeSkin=i;playSnd('buy');save();render()}else if(st.score>=sk.cost){st.score-=sk.cost;st.ownedSkins.push(i);st.activeSkin=i;playSnd('buy');checkAchs();save();render()}};
 sList.appendChild(sd);
 });
 list.innerHTML='';
 if(currentTab==='click'){
 const maxCC=st.critClickLvl>=15;
-addRow(list,'auto-item','💥 Крит-удар ('+(5+st.critClickLvl*3)+'%)',maxCC?'Максимум 50%':'+3% шанс x5 урона при клике',maxCC?'МАКС':fmt(st.critClickCost)+' 💀','',st.critClickCost,maxCC,()=>{if(!maxCC&&st.score>=st.critClickCost){st.score-=st.critClickCost;st.critClickLvl++;st.critClickCost=Math.ceil(st.critClickCost*1.9);save();render()}});
+addRow(list,'auto-item','💥 Крит-удар ('+getCritChance()+'%)',maxCC?'Макс. базовый уровень':'+3% шанс x'+getCritPower()+' урона при клике',maxCC?'МАКС':fmt(st.critClickCost)+' 💀','',st.critClickCost,maxCC,()=>{if(!maxCC&&st.score>=st.critClickCost){st.score-=st.critClickCost;st.critClickLvl++;st.critClickCost=Math.ceil(st.critClickCost*1.9);playSnd('buy');save();render()}});
 st.upgs.forEach(u=>{
 const bk=calcBulk(u,buyMode);
-addRow(list,'',u.name+' ('+u.count+')','+'+fmt(Math.round(u.bonus*bk.cnt*gm*skins[st.activeSkin].mult*(isSpinBuff()?10:1)))+' за клик (x'+bk.cnt+')',fmt(bk.tot)+' 💀','',bk.tot,false,()=>{if(st.score>=bk.tot){st.score-=bk.tot;st.click+=u.bonus*bk.cnt;u.count+=bk.cnt;u.cost=bk.nextCost;save();render()}});
+addRow(list,'',u.name+' ('+u.count+')','+'+fmt(Math.round(u.bonus*bk.cnt*getCoreMult()*(1+getTal('t_click'))*gm*skins[st.activeSkin].mult*(isSpinBuff()?10:1)))+' за клик (x'+bk.cnt+')',fmt(bk.tot)+' 💀','',bk.tot,false,()=>{if(st.score>=bk.tot){st.score-=bk.tot;st.click+=u.bonus*bk.cnt;u.count+=bk.cnt;u.cost=bk.nextCost;playSnd('buy');save();render()}});
 });
 }else if(currentTab==='auto'){
-const aiM=1+st.aiMultLvl*0.5,maxSpd=st.speedLvl>=9,maxCrit=st.critLvl>=10;
-addRow(list,'auto-item','🤖 Авто-бот ('+st.autoBots+')','+'+fmt(Math.round((5+st.chipLvl*15+st.factoryLvl*120)*aiM*gm))+' за тик',fmt(st.botCost)+' 💀','',st.botCost,false,()=>{if(st.score>=st.botCost){st.score-=st.botCost;st.autoBots++;st.botCost=Math.ceil(st.botCost*1.25);addQuestProg('bot',1);checkAchs();save();render()}});
-addRow(list,'auto-item','⚡ Турбо-скорость ('+st.speedLvl+'/9)',maxSpd?'Максимум (0.1с)':'Ускорить тик на -0.1 сек',maxSpd?'МАКС':fmt(st.speedCost)+' 💀','',st.speedCost,maxSpd,()=>{if(!maxSpd&&st.score>=st.speedCost){st.score-=st.speedCost;st.speedLvl++;st.speedCost=Math.ceil(st.speedCost*2.0);restartTimer();save();render()}});
-addRow(list,'auto-item','🔋 Мощность чипа ('+st.chipLvl+')','+'+fmt(Math.round(15*aiM*gm))+' к каждому боту',fmt(st.chipCost)+' 💀','',st.chipCost,false,()=>{if(st.score>=st.chipCost){st.score-=st.chipCost;st.chipLvl++;st.chipCost=Math.ceil(st.chipCost*1.45);save();render()}});
-addRow(list,'auto-item','💎 Крит-алгоритм ('+(st.critLvl*5)+'%)',maxCrit?'Максимум 50%':'+5% шанс x2 дохода ботов',maxCrit?'МАКС':fmt(st.critCost)+' 💀','',st.critCost,maxCrit,()=>{if(!maxCrit&&st.score>=st.critCost){st.score-=st.critCost;st.critLvl++;st.critCost=Math.ceil(st.critCost*1.8);save();render()}});
-addRow(list,'auto-item','🏭 Мега-завод ('+st.factoryLvl+')','+'+fmt(Math.round(120*aiM*gm))+' к каждому боту',fmt(st.factoryCost)+' 💀','',st.factoryCost,false,()=>{if(st.score>=st.factoryCost){st.score-=st.factoryCost;st.factoryLvl++;st.factoryCost=Math.ceil(st.factoryCost*1.6);save();render()}});
-addRow(list,'auto-item','🧠 ИИ-разгон (Ур. '+st.aiMultLvl+')','+50% ко всему доходу автокликера',fmt(st.aiMultCost)+' 💀','',st.aiMultCost,false,()=>{if(st.score>=st.aiMultCost){st.score-=st.aiMultCost;st.aiMultLvl++;st.aiMultCost=Math.ceil(st.aiMultCost*2.1);save();render()}});
+const aiM=(1+st.aiMultLvl*0.5)*(1+getTal('t_auto')),maxSpd=st.speedLvl>=9,maxCrit=st.critLvl>=10;
+addRow(list,'auto-item','🤖 Авто-бот ('+st.autoBots+')','+'+fmt(Math.round((5+st.chipLvl*15+st.factoryLvl*120)*aiM*gm))+' за тик',fmt(st.botCost)+' 💀','',st.botCost,false,()=>{if(st.score>=st.botCost){st.score-=st.botCost;st.autoBots++;st.botCost=Math.ceil(st.botCost*1.25);addQuestProg('bot',1);playSnd('buy');checkAchs();save();render()}});
+addRow(list,'auto-item','⚡ Турбо-скорость ('+st.speedLvl+'/9)',maxSpd?'Максимум (0.1с)':'Ускорить тик на -0.1 сек',maxSpd?'МАКС':fmt(st.speedCost)+' 💀','',st.speedCost,maxSpd,()=>{if(!maxSpd&&st.score>=st.speedCost){st.score-=st.speedCost;st.speedLvl++;st.speedCost=Math.ceil(st.speedCost*2.0);playSnd('buy');restartTimer();save();render()}});
+addRow(list,'auto-item','🔋 Мощность чипа ('+st.chipLvl+')','+'+fmt(Math.round(15*aiM*gm))+' к каждому боту',fmt(st.chipCost)+' 💀','',st.chipCost,false,()=>{if(st.score>=st.chipCost){st.score-=st.chipCost;st.chipLvl++;st.chipCost=Math.ceil(st.chipCost*1.45);playSnd('buy');save();render()}});
+addRow(list,'auto-item','💎 Крит-алгоритм ('+(st.critLvl*5)+'%)',maxCrit?'Максимум 50%':'+5% шанс x2 дохода ботов',maxCrit?'МАКС':fmt(st.critCost)+' 💀','',st.critCost,maxCrit,()=>{if(!maxCrit&&st.score>=st.critCost){st.score-=st.critCost;st.critLvl++;st.critCost=Math.ceil(st.critCost*1.8);playSnd('buy');save();render()}});
+addRow(list,'auto-item','🏭 Мега-завод ('+st.factoryLvl+')','+'+fmt(Math.round(120*aiM*gm))+' к каждому боту',fmt(st.factoryCost)+' 💀','',st.factoryCost,false,()=>{if(st.score>=st.factoryCost){st.score-=st.factoryCost;st.factoryLvl++;st.factoryCost=Math.ceil(st.factoryCost*1.6);playSnd('buy');save();render()}});
+addRow(list,'auto-item','🧠 ИИ-разгон (Ур. '+st.aiMultLvl+')','+50% ко всему доходу автокликера',fmt(st.aiMultCost)+' 💀','',st.aiMultCost,false,()=>{if(st.score>=st.aiMultCost){st.score-=st.aiMultCost;st.aiMultLvl++;st.aiMultCost=Math.ceil(st.aiMultCost*2.1);playSnd('buy');save();render()}});
+
+}else if(currentTab==='core'){
+const h1=document.createElement('div');h1.className='equip-bar';h1.textContent='🔮 ЭВОЛЮЦИЯ КНОПКИ КЛИКА (Усиливает сам клик и меняет ядро)';list.appendChild(h1);
+coreEvols.forEach(c=>{
+const ow=st.coreLvl>=c.lvl,nxt=st.coreLvl+1===c.lvl,cd=document.createElement('div');
+cd.className='upg core-item'+(ow?' ach-done':(!nxt||st.score<c.cost?' disabled':''));
+if(nxt)cd.dataset.req=c.cost;
+cd.innerHTML='<div class="skin-left"><span class="skin-icon">'+c.icon+'</span><div class="upg-text"><h3>'+c.name+'</h3><p>'+c.desc+'</p></div></div><div class="cost '+(ow?'owned':'core-c')+'">'+(ow?'Открыто':(nxt?fmt(c.cost)+' 💀':'Закрыто'))+'</div>';
+cd.onclick=()=>{if(nxt&&st.score>=c.cost){st.score-=c.cost;st.coreLvl=c.lvl;playSnd('reb');toast('✨ Эволюция Ядра: '+c.name+'!');save();render()}};
+list.appendChild(cd);
+});
+const h2=document.createElement('div');h2.className='equip-bar';h2.textContent='💫 АУРЫ И УДАРНЫЕ ВОЛНЫ ПРИ НАЖАТИИ';list.appendChild(h2);
+auraList.forEach((au,i)=>{
+const ow=st.ownedAuras.includes(i),act=st.activeAura===i,ad=document.createElement('div');
+ad.className='upg'+(act?' active-skin':(!ow&&st.score<au.cost?' disabled':''));
+if(!ow)ad.dataset.req=au.cost;
+ad.innerHTML='<div class="skin-left"><span class="skin-icon">'+au.icon+'</span><div class="upg-text"><h3>'+au.name+'</h3><p>'+au.desc+'</p></div></div><div class="cost '+(ow?'owned':'core-c')+'">'+(act?'Активна':(ow?'Надеть':fmt(au.cost)+' 💀'))+'</div>';
+ad.onclick=()=>{if(ow){st.activeAura=i;playSnd('buy');save();render()}else if(st.score>=au.cost){st.score-=au.cost;st.ownedAuras.push(i);st.activeAura=i;playSnd('reb');toast('💫 Куплена аура: '+au.name+'!');save();render()}};
+list.appendChild(ad);
+});
+}else if(currentTab==='sat'){
+satData.forEach((sat,i)=>{
+const ow=st.ownedSats.includes(i),sd=document.createElement('div');
+sd.className='upg sat-item'+(ow?' ach-done':(st.score<sat.cost?' disabled':''));
+if(!ow)sd.dataset.req=sat.cost;
+sd.innerHTML='<div class="skin-left"><span class="skin-icon">'+sat.icon+'</span><div class="upg-text"><h3>'+sat.name+'</h3><p>'+sat.desc+'</p></div></div><div class="cost '+(ow?'owned':'sat-c')+'">'+(ow?'На орбите':fmt(sat.cost)+' 💀')+'</div>';
+sd.onclick=()=>{if(!ow&&st.score>=sat.cost){st.score-=sat.cost;st.ownedSats.push(i);playSnd('reb');toast('🛸 Запущен спутник: '+sat.name+'!');save();render()}};
+list.appendChild(sd);
+});
+}else if(currentTab==='tal'){
+talData.forEach(t=>{
+const lv=getTal(t.id),maxed=lv>=t.max,can=(st.talPts||0)>=t.cost&&!maxed;
+const td=document.createElement('div');
+td.className='upg tal-item'+(maxed?' ach-done':(!can?' disabled':''));
+td.innerHTML='<div class="skin-left"><span class="skin-icon">'+t.icon+'</span><div class="upg-text"><h3>'+t.name+' ('+lv+'/'+t.max+')</h3><p>'+t.desc+'</p></div></div><div class="cost '+(maxed?'owned':'tal-c')+'">'+(maxed?'МАКС':t.cost+' 🌳')+'</div>';
+td.onclick=()=>{if(can){st.talPts-=t.cost;st.tals[t.id]=lv+1;playSnd('buy');save();render()}};
+list.appendChild(td);
+});
+
 }else if(currentTab==='reb'){
-const rebGain=1+st.multiRebLvl,startBonus=(st.rebirths+rebGain)*(250+st.startBoostLvl*500),realRCost=getRealRebCost(),maxDisc=st.rebDiscountLvl>=8,supBonus=5+st.superPowerLvl*3,cosUnit=100000+((st.cosPowerLvl||0)*50000);
-addRow(list,'reb-item','🔄 Обычное перерождение','+'+rebGain+' ребирт(а) и '+fmt(startBonus)+' 💀 + '+st.startBotsLvl+' ботов',fmt(realRCost)+' 💀','reb-c',realRCost,false,()=>{if(st.score>=realRCost&&confirm('Переродиться? Получите +'+rebGain+' ребирт(а) и '+fmt(startBonus)+' 💀!')){st.rebirths+=rebGain;st.rebCost=Math.ceil(st.rebCost*2.2);st.score=startBonus;resetProgressParts();checkAchs();restartTimer();save();render()}});
-addRow(list,'reb-item','🧬 Мульти-ребирт (Ур. '+st.multiRebLvl+')','+1 доп. ребирт за перерождение (сейчас +'+rebGain+')',fmt(st.multiRebCost)+' 💀','reb-c',st.multiRebCost,false,()=>{if(st.score>=st.multiRebCost){st.score-=st.multiRebCost;st.multiRebLvl++;st.multiRebCost=Math.ceil(st.multiRebCost*2.5);save();render()}});
-addRow(list,'reb-item','💰 Стартовый капитал (Ур. '+st.startBoostLvl+')','+500 💀 за каждый ребирт после перерождения',fmt(st.startBoostCost)+' 💀','reb-c',st.startBoostCost,false,()=>{if(st.score>=st.startBoostCost){st.score-=st.startBoostCost;st.startBoostLvl++;st.startBoostCost=Math.ceil(st.startBoostCost*2.2);save();render()}});
-addRow(list,'reb-item','🌟 Скидка на ребирт ('+st.rebDiscountLvl+'/8)',maxDisc?'Макс. скидка':'Делает обычное перерождение дешевле на 10%',maxDisc?'МАКС':fmt(st.rebDiscountCost)+' 💀','reb-c',st.rebDiscountCost,maxDisc,()=>{if(!maxDisc&&st.score>=st.rebDiscountCost){st.score-=st.rebDiscountCost;st.rebDiscountLvl++;st.rebDiscountCost=Math.ceil(st.rebDiscountCost*2.6);save();render()}});
-addRow(list,'reb-item','🤖 Авто-боты на старт ('+st.startBotsLvl+')','+1 бесплатный авто-бот сразу после перерождения',fmt(st.startBotsCost)+' 💀','reb-c',st.startBotsCost,false,()=>{if(st.score>=st.startBotsCost){st.score-=st.startBotsCost;st.startBotsLvl++;st.startBotsCost=Math.ceil(st.startBotsCost*2.4);save();render()}});
-addRow(list,'sup-item','🔮 Сила Супер-ребирта (Ур. '+st.superPowerLvl+')','Каждый супер-ребирт даёт +'+supBonus+'x вместо +5x',fmt(st.superPowerCost)+' 💀','sup-c',st.superPowerCost,false,()=>{if(st.score>=st.superPowerCost){st.score-=st.superPowerCost;st.superPowerLvl++;st.superPowerCost=Math.ceil(st.superPowerCost*3);save();render()}});
-addRow(list,'sup-item','🌍 Супер-перерождение ('+st.superReb+')','Новая локация и +'+supBonus+'x к общему множителю!',fmt(st.supCost)+' 💀','sup-c',st.supCost,false,()=>{if(st.score>=st.supCost&&confirm('СУПЕР-ПЕРЕРОЖДЕНИЕ! Новая локация и +'+supBonus+'x множитель навсегда!')){st.superReb++;st.supCost=Math.ceil(st.supCost*3.5);st.rebirths=0;st.rebCost=50000;st.score=st.superReb*2000;resetProgressParts();checkAchs();restartTimer();save();render()}});
-addRow(list,'cos-item','⚡ Сила Космо-ребирта (Ур. '+(st.cosPowerLvl||0)+')','Каждый Космо-ребирт даёт +'+fmt(cosUnit)+'x множителя',fmt(st.cosPowerCost||1e32)+' 💀','cos-c',st.cosPowerCost||1e32,false,()=>{const c=st.cosPowerCost||1e32;if(st.score>=c){st.score-=c;st.cosPowerLvl=(st.cosPowerLvl||0)+1;st.cosPowerCost=c*10;save();render()}});
-addRow(list,'cos-item','🌙 Космическо-Лунное ('+st.cosmicReb+')','Даёт +'+fmt(cosUnit)+'x к общему множителю навсегда!',fmt(st.cosmicCost)+' 💀','cos-c',st.cosmicCost,false,()=>{if(st.score>=st.cosmicCost&&confirm('КОСМИЧЕСКО-ЛУННОЕ ПЕРЕРОЖДЕНИЕ! Даст +'+fmt(cosUnit)+'x навсегда!')){st.cosmicReb++;st.cosmicCost*=10;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.cosmicReb*1e9;resetProgressParts();checkAchs();restartTimer();save();render()}});
-addRow(list,'gal-item','🌌 Галактический Ребирт ('+(st.galacticReb||0)+')','Даёт +100.00 Млн x к общему множителю навсегда!',fmt(st.galacticCost||1e45)+' 💀','gal-c',st.galacticCost||1e45,false,()=>{const c=st.galacticCost||1e45;if(st.score>=c&&confirm('ГАЛАКТИЧЕСКИЙ РЕБИРТ! Даст +100 Млн x к общему множителю!')){st.galacticReb=(st.galacticReb||0)+1;st.galacticCost=c*100;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.galacticReb*1e15;resetProgressParts();checkAchs();restartTimer();save();render()}});
-addRow(list,'gal-item','👑 Космический Магнат (Ур. '+(st.tycoonLvl||0)+')','Умножает ВЕСЬ доход в x2 раза за каждый уровень!',fmt(st.tycoonCost||1e36)+' 💀','gal-c',st.tycoonCost||1e36,false,()=>{const c=st.tycoonCost||1e36;if(st.score>=c){st.score-=c;st.tycoonLvl=(st.tycoonLvl||0)+1;st.tycoonCost=c*1000;save();render()}});
-addRow(list,'gal-item','♾️ Мультивселенский Ребирт ('+(st.multiverseReb||0)+')','Даёт +1.00 Трлн x к общему множителю навсегда!',fmt(st.multiverseCost||1e60)+' 💀','gal-c',st.multiverseCost||1e60,false,()=>{const c=st.multiverseCost||1e60;if(st.score>=c&&confirm('МУЛЬТИВСЕЛЕНСКИЙ РЕБИРТ! Даст +1 Трлн x к множителю навсегда!')){st.multiverseReb=(st.multiverseReb||0)+1;st.multiverseCost=c*1000;st.galacticReb=0;st.galacticCost=1e45;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.multiverseReb*1e24;resetProgressParts();checkAchs();restartTimer();save();render()}});
+const rebGain=1+st.multiRebLvl,startBonus=(st.rebirths+rebGain)*(250+st.startBoostLvl*500),realRCost=getRealRebCost(),maxDisc=st.rebDiscountLvl>=8,supBonus=5+st.superPowerLvl*3,cosUnit=100000+((st.cosPowerLvl||0)*50000),galAmp=Math.pow(3,st.galMultLvl||0);
+addRow(list,'reb-item','🔄 Обычное перерождение','+'+rebGain+' ребирт(а), +'+rebGain+' 🌳 и '+fmt(startBonus)+' 💀',fmt(realRCost)+' 💀','reb-c',realRCost,false,()=>{if(st.score>=realRCost&&confirm('Переродиться? Получите +'+rebGain+' ребирт(а) и +'+rebGain+' 🌳!')){st.rebirths+=rebGain;st.talPts=(st.talPts||0)+rebGain;st.rebCost=Math.ceil(st.rebCost*2.2);st.score=startBonus;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'reb-item','🧬 Мульти-ребирт (Ур. '+st.multiRebLvl+')','+1 доп. ребирт за перерождение (сейчас +'+rebGain+')',fmt(st.multiRebCost)+' 💀','reb-c',st.multiRebCost,false,()=>{if(st.score>=st.multiRebCost){st.score-=st.multiRebCost;st.multiRebLvl++;st.multiRebCost=Math.ceil(st.multiRebCost*2.5);playSnd('buy');save();render()}});
+addRow(list,'reb-item','💰 Стартовый капитал (Ур. '+st.startBoostLvl+')','+500 💀 за каждый ребирт после перерождения',fmt(st.startBoostCost)+' 💀','reb-c',st.startBoostCost,false,()=>{if(st.score>=st.startBoostCost){st.score-=st.startBoostCost;st.startBoostLvl++;st.startBoostCost=Math.ceil(st.startBoostCost*2.2);playSnd('buy');save();render()}});
+addRow(list,'reb-item','🌟 Скидка на ребирт ('+st.rebDiscountLvl+'/8)',maxDisc?'Макс. скидка':'Делает обычное перерождение дешевле на 10%',maxDisc?'МАКС':fmt(st.rebDiscountCost)+' 💀','reb-c',st.rebDiscountCost,maxDisc,()=>{if(!maxDisc&&st.score>=st.rebDiscountCost){st.score-=st.rebDiscountCost;st.rebDiscountLvl++;st.rebDiscountCost=Math.ceil(st.rebDiscountCost*2.6);playSnd('buy');save();render()}});
+addRow(list,'reb-item','🤖 Авто-боты на старт ('+st.startBotsLvl+')','+1 бесплатный авто-бот сразу после перерождения',fmt(st.startBotsCost)+' 💀','reb-c',st.startBotsCost,false,()=>{if(st.score>=st.startBotsCost){st.score-=st.startBotsCost;st.startBotsLvl++;st.startBotsCost=Math.ceil(st.startBotsCost*2.4);playSnd('buy');save();render()}});
+addRow(list,'sup-item','🔮 Сила Супер-ребирта (Ур. '+st.superPowerLvl+')','Каждый супер-ребирт даёт +'+supBonus+'x вместо +5x',fmt(st.superPowerCost)+' 💀','sup-c',st.superPowerCost,false,()=>{if(st.score>=st.superPowerCost){st.score-=st.superPowerCost;st.superPowerLvl++;st.superPowerCost=Math.ceil(st.superPowerCost*3);playSnd('buy');save();render()}});
+addRow(list,'sup-item','🌍 Супер-перерождение ('+st.superReb+')','Новая локация, +5 🌳 и +'+supBonus+'x множитель!',fmt(st.supCost)+' 💀','sup-c',st.supCost,false,()=>{if(st.score>=st.supCost&&confirm('СУПЕР-ПЕРЕРОЖДЕНИЕ! Новая локация, +5 🌳 и +'+supBonus+'x множитель!')){st.superReb++;st.talPts=(st.talPts||0)+5;st.supCost=Math.ceil(st.supCost*3.5);st.rebirths=0;st.rebCost=50000;st.score=st.superReb*2000;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'cos-item','⚡ Сила Космо-ребирта (Ур. '+(st.cosPowerLvl||0)+')','Каждый Космо-ребирт даёт +'+fmt(cosUnit)+'x множителя',fmt(st.cosPowerCost||1e32)+' 💀','cos-c',st.cosPowerCost||1e32,false,()=>{const c=st.cosPowerCost||1e32;if(st.score>=c){st.score-=c;st.cosPowerLvl=(st.cosPowerLvl||0)+1;st.cosPowerCost=c*10;playSnd('buy');save();render()}});
+addRow(list,'cos-item','🌙 Космическо-Лунное ('+st.cosmicReb+')','Даёт +15 🌳 и +'+fmt(cosUnit)+'x к множителю навсегда!',fmt(st.cosmicCost)+' 💀','cos-c',st.cosmicCost,false,()=>{if(st.score>=st.cosmicCost&&confirm('КОСМИЧЕСКО-ЛУННОЕ ПЕРЕРОЖДЕНИЕ! Даст +15 🌳 и +'+fmt(cosUnit)+'x навсегда!')){st.cosmicReb++;st.talPts=(st.talPts||0)+15;st.cosmicCost*=10;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.cosmicReb*1e9;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'gal-item','🌌 Галактический Ребирт ('+(st.galacticReb||0)+')','Даёт +40 🌳 и +'+fmt(1e8*galAmp)+'x к множителю!',fmt(st.galacticCost||1e45)+' 💀','gal-c',st.galacticCost||1e45,false,()=>{const c=st.galacticCost||1e45;if(st.score>=c&&confirm('ГАЛАКТИЧЕСКИЙ РЕБИРТ! Даст +40 🌳 и +'+fmt(1e8*galAmp)+'x!')){st.galacticReb=(st.galacticReb||0)+1;st.talPts=(st.talPts||0)+40;st.galacticCost=c*100;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.galacticReb*1e15;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'gal-item','👑 Космический Магнат (Ур. '+(st.tycoonLvl||0)+')','Умножает ВЕСЬ доход в x2 раза за каждый уровень!',fmt(st.tycoonCost||1e36)+' 💀','gal-c',st.tycoonCost||1e36,false,()=>{const c=st.tycoonCost||1e36;if(st.score>=c){st.score-=c;st.tycoonLvl=(st.tycoonLvl||0)+1;st.tycoonCost=c*1000;playSnd('buy');save();render()}});
+addRow(list,'gal-item','🌟 Резонанс Высших Ребиртов (Ур. '+(st.galMultLvl||0)+')','Усиливает Галактический и все высшие ребирты в x3 раза!',fmt(st.galMultCost||1e50)+' 💀','gal-c',st.galMultCost||1e50,false,()=>{const c=st.galMultCost||1e50;if(st.score>=c){st.score-=c;st.galMultLvl=(st.galMultLvl||0)+1;st.galMultCost=c*1000;playSnd('buy');save();render()}});
+addRow(list,'gal-item','♾️ Мультивселенский Ребирт ('+(st.multiverseReb||0)+')','Даёт +100 🌳 и +'+fmt(1e12*galAmp)+'x к множителю!',fmt(st.multiverseCost||1e60)+' 💀','gal-c',st.multiverseCost||1e60,false,()=>{const c=st.multiverseCost||1e60;if(st.score>=c&&confirm('МУЛЬТИВСЕЛЕНСКИЙ РЕБИРТ! Даст +100 🌳 и +'+fmt(1e12*galAmp)+'x!')){st.multiverseReb=(st.multiverseReb||0)+1;st.talPts=(st.talPts||0)+100;st.multiverseCost=c*1000;st.galacticReb=0;st.galacticCost=1e45;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.multiverseReb*1e24;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'div-item','🌀 Гиперпространственный ('+(st.hyperReb||0)+')','Даёт +250 🌳 и +'+fmt(1e16*galAmp)+'x к множителю!',fmt(st.hyperCost||1e75)+' 💀','div-c',st.hyperCost||1e75,false,()=>{const c=st.hyperCost||1e75;if(st.score>=c&&confirm('ГИПЕРПРОСТРАНСТВЕННЫЙ РЕБИРТ! Даст +250 🌳 и +'+fmt(1e16*galAmp)+'x!')){st.hyperReb=(st.hyperReb||0)+1;st.talPts=(st.talPts||0)+250;st.hyperCost=c*1000;st.multiverseReb=0;st.multiverseCost=1e60;st.galacticReb=0;st.galacticCost=1e45;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.hyperReb*1e36;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'div-item','🔮 Божественный Ребирт ('+(st.divineReb||0)+')','Даёт +600 🌳 и +'+fmt(1e20*galAmp)+'x к множителю!',fmt(st.divineCost||1e90)+' 💀','div-c',st.divineCost||1e90,false,()=>{const c=st.divineCost||1e90;if(st.score>=c&&confirm('БОЖЕСТВЕННЫЙ РЕБИРТ! Даст +600 🌳 и +'+fmt(1e20*galAmp)+'x!')){st.divineReb=(st.divineReb||0)+1;st.talPts=(st.talPts||0)+600;st.divineCost=c*1000;st.hyperReb=0;st.hyperCost=1e75;st.multiverseReb=0;st.multiverseCost=1e60;st.galacticReb=0;st.galacticCost=1e45;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.divineReb*1e48;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+addRow(list,'div-item','👑 Абсолютный Ребирт ('+(st.absReb||0)+')','Вершина мироздания: +1500 🌳 и +'+fmt(1e24*galAmp)+'x!',fmt(st.absCost||1e105)+' 💀','div-c',st.absCost||1e105,false,()=>{const c=st.absCost||1e105;if(st.score>=c&&confirm('АБСОЛЮТНЫЙ РЕБИРТ! Даст +1500 🌳 и +'+fmt(1e24*galAmp)+'x!')){st.absReb=(st.absReb||0)+1;st.talPts=(st.talPts||0)+1500;st.absCost=c*10000;st.divineReb=0;st.divineCost=1e90;st.hyperReb=0;st.hyperCost=1e75;st.multiverseReb=0;st.multiverseCost=1e60;st.galacticReb=0;st.galacticCost=1e45;st.cosmicReb=0;st.cosmicCost=1e30;st.superReb=0;st.supCost=500000;st.rebirths=0;st.rebCost=50000;st.score=st.absReb*1e60;playSnd('reb');resetProgressParts();checkAchs();restartTimer();save();render()}});
+
 }else if(currentTab==='bg'){
 bgThemes.forEach((bg,i)=>{
 const ow=st.ownedBgs.includes(i),act=st.activeBg===i,bd=document.createElement('div');
 bd.className='upg'+(act?' active-skin':(!ow&&st.score<bg.cost?' disabled':''));
 if(!ow)bd.dataset.req=bg.cost;
 bd.innerHTML='<div class="skin-left"><span class="skin-icon">'+bg.icon+'</span><div class="upg-text"><h3>'+bg.name+'</h3><p>Общий доход x'+fmt(bg.mult)+'</p></div></div><div class="cost '+(ow?'owned':'cos-c')+'">'+(act?'Активен':(ow?'Выбрать':fmt(bg.cost)+' 💀'))+'</div>';
-bd.onclick=()=>{if(ow){st.activeBg=i;save();render()}else if(st.score>=bg.cost){st.score-=bg.cost;st.ownedBgs.push(i);st.activeBg=i;toast('🌌 Куплен фон: '+bg.name+' (x'+fmt(bg.mult)+')!');checkAchs();save();render()}};
+bd.onclick=()=>{if(ow){st.activeBg=i;playSnd('buy');save();render()}else if(st.score>=bg.cost){st.score-=bg.cost;st.ownedBgs.push(i);st.activeBg=i;playSnd('reb');toast('🌌 Куплен фон: '+bg.name+' (x'+fmt(bg.mult)+')!');checkAchs();save();render()}};
 list.appendChild(bd);
 });
+}else if(currentTab==='adv'){
+const unlDay=getAdvUnlockedDay();
+const inf=document.createElement('div');inf.className='equip-bar';inf.textContent='🎄 Открыто дней: '+unlDay+'/24 (Новый день открывается каждые 24 часа!)';
+list.appendChild(inf);
+const gr=document.createElement('div');gr.className='advent-grid';
+advRewards.forEach((rw,i)=>{
+const day=i+1,cl=st.advClaimed.includes(day),rdy=day<=unlDay&&!cl;
+const cell=document.createElement('div');
+cell.className='adv-cell '+(cl?'claimed':(rdy?'ready':'locked'));
+cell.innerHTML='<div class="adv-day">День '+day+'</div><div class="adv-ico">'+(cl?'✅':(rdy?rw.ico:'🔒'))+'</div><div class="adv-rew">'+(cl?'Забрано':rw.txt)+'</div>';
+cell.onclick=()=>{
+if(!rdy)return;
+st.advClaimed.push(day);playSnd('reb');
+if(rw.t==='score')st.score+=rw.v;
+else if(rw.t==='tp')st.talPts=(st.talPts||0)+rw.v;
+else if(rw.t==='reb')st.rebirths+=rw.v;
+else if(rw.t==='buff')spinBuffEnd=Date.now()+rw.v*1000;
+else if(rw.t==='clickx')st.score+=getClickGain()*rw.v;
+else if(rw.t==='meteor')startMeteorShower();
+toast('🎄 Адвент День '+day+': '+rw.txt+'!');checkAchs();save();render();
+};
+gr.appendChild(cell);
+});
+list.appendChild(gr);
 }else{
+const bar=document.createElement('div');bar.className='equip-bar';
+bar.textContent='⚔️ Надето ачивок: '+st.eqAchs.length+'/3 (Надетая ачивка даёт x5 бонус к доходу!)';
+list.appendChild(bar);
 achsData.forEach(a=>{
-const ok=st.unlockedAchs.includes(a.id),ad=document.createElement('div');
-ad.className='upg'+(ok?' ach-done':' disabled');
-ad.innerHTML='<div class="upg-text"><h3>'+(ok?'🏆':'🔒')+' '+a.name+'</h3><p>'+a.desc+' (+'+a.bonus+'% доход)</p></div><div class="cost '+(ok?'owned':'')+'">'+(ok?'Открыто':'Закрыто')+'</div>';
+const ok=st.unlockedAchs.includes(a.id),eq=st.eqAchs.includes(a.id),ad=document.createElement('div');
+ad.className='upg'+(eq?' ach-eq':(ok?' ach-done':' disabled'));
+const bVal=eq?a.bonus*5:a.bonus;
+ad.innerHTML='<div class="upg-text"><h3>'+(eq?'⚔️':(ok?'🏆':'🔒'))+' '+a.name+'</h3><p>'+a.desc+' (+'+bVal+'% доход'+(eq?' [x5!]':'')+')</p></div><div class="cost '+(eq?'eq-c':(ok?'owned':''))+'">'+(eq?'Снять':(ok?'Надеть':'Закрыто'))+'</div>';
+ad.onclick=()=>{
+if(!ok)return;
+if(eq){st.eqAchs=st.eqAchs.filter(x=>x!==a.id);playSnd('click')}
+else{if(st.eqAchs.length>=3){toast('⚠️ Максимум 3 надетых ачивки! Снимите одну.');return}st.eqAchs.push(a.id);playSnd('buy')}
+save();render();
+};
 list.appendChild(ad);
 });
 }
@@ -465,24 +752,28 @@ st.upgs=JSON.parse(JSON.stringify(baseClickUpgs));
 }
 function render(){runAutoSkins();runAutoUpgrades();renderLists();updateHUD()}
 wBtn.onclick=()=>{
-const wait=Math.max(0,180-Math.floor((Date.now()-(st.lastSpin||0))/1000));
+const wait=Math.max(0,getSpinCooldown()-Math.floor((Date.now()-(st.lastSpin||0))/1000));
 if(wait>0){toast('🎰 Бесплатная рулетка через '+wait+' сек!');return}
-st.lastSpin=Date.now();addQuestProg('spin',1);
+st.lastSpin=Date.now();addQuestProg('spin',1);playSnd('reb');
 const roll=Math.random();
 if(roll<0.35){spinBuffEnd=Date.now()+30000;toast('🎰 РУЛЕТКА: МЕГА-БАФФ x10 К КЛИКАМ НА 30 СЕК!')}
 else if(roll<0.7){const win=Math.max(getClickGain()*250,getAutoPerTick()*(1000/getTickMs())*60);st.score+=win;toast('🎰 РУЛЕТКА: ДЖЕКПОТ +'+fmt(win)+' 💀!')}
-else{st.rebirths+=1;toast('🎰 РУЛЕТКА: БЕСПЛАТНОЕ +1 ПЕРЕРОЖДЕНИЕ!')}
+else{st.rebirths+=1;st.talPts=(st.talPts||0)+1;toast('🎰 РУЛЕТКА: БЕСПЛАТНОЕ +1 ПЕРЕРОЖДЕНИЕ И +1 🌳!')}
 checkAchs();save();render();
 };
-document.getElementById('qClaimBtn').onclick=()=>{const q=getQuestData();if((st.qProg||0)>=q.target){st.score+=q.reward;st.questIdx=(st.questIdx||0)+1;st.qProg=0;toast('📜 Квест выполнен! Награда: +'+fmt(q.reward)+' 💀');save();render()}};
-asBtn.onclick=()=>{if(!st.autoSkinUnlocked){if(st.score>=1e6){st.score-=1e6;st.autoSkinUnlocked=true;st.autoSkinOn=true;toast('🤖 Авто-покупка эмодзи куплена!');save();render()}}else{st.autoSkinOn=!st.autoSkinOn;save();render()}};
-auBtn.onclick=()=>{if(!st.autoUpgUnlocked){if(st.score>=1e9){st.score-=1e9;st.autoUpgUnlocked=true;st.autoUpgOn=true;toast('⚙️ Авто-прокачка улучшений куплена!');save();render()}}else{st.autoUpgOn=!st.autoUpgOn;save();render()}};
-function setTab(t,id){currentTab=t;['tabClick','tabAuto','tabReb','tabBg','tabAch'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById(id).classList.add('active');render()}
+document.getElementById('qClaimBtn').onclick=()=>{const q=getQuestData();if((st.qProg||0)>=q.target){st.score+=q.reward;st.questIdx=(st.questIdx||0)+1;st.qProg=0;playSnd('buy');toast('📜 Квест выполнен! Награда: +'+fmt(q.reward)+' 💀');save();render()}};
+asBtn.onclick=()=>{if(!st.autoSkinUnlocked){if(st.score>=1e6){st.score-=1e6;st.autoSkinUnlocked=true;st.autoSkinOn=true;playSnd('buy');toast('🤖 Авто-покупка эмодзи куплена!');save();render()}}else{st.autoSkinOn=!st.autoSkinOn;playSnd('buy');save();render()}};
+auBtn.onclick=()=>{if(!st.autoUpgUnlocked){if(st.score>=1e9){st.score-=1e9;st.autoUpgUnlocked=true;st.autoUpgOn=true;playSnd('buy');toast('⚙️ Авто-прокачка улучшений куплена!');save();render()}}else{st.autoUpgOn=!st.autoUpgOn;playSnd('buy');save();render()}};
+function setTab(t,id){currentTab=t;['tabClick','tabAuto','tabCore','tabSat','tabTal','tabReb','tabBg','tabAdv'].forEach(x=>document.getElementById(x).classList.remove('active'));if(id)document.getElementById(id).classList.add('active');playSnd('click');render()}
 document.getElementById('tabClick').onclick=()=>setTab('click','tabClick');
 document.getElementById('tabAuto').onclick=()=>setTab('auto','tabAuto');
+document.getElementById('tabCore').onclick=()=>setTab('core','tabCore');
+document.getElementById('tabSat').onclick=()=>setTab('sat','tabSat');
+document.getElementById('tabTal').onclick=()=>setTab('tal','tabTal');
 document.getElementById('tabReb').onclick=()=>setTab('reb','tabReb');
 document.getElementById('tabBg').onclick=()=>setTab('bg','tabBg');
-document.getElementById('tabAch').onclick=()=>setTab('ach','tabAch');
+document.getElementById('tabAdv').onclick=()=>setTab('adv','tabAdv');
+document.getElementById('achBadgeBtn').onclick=()=>setTab('ach',null);
 function setBulk(m,id){buyMode=m;['b1','b10','bMax'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById(id).classList.add('active');render()}
 document.getElementById('b1').onclick=()=>setBulk(1,'b1');
 document.getElementById('b10').onclick=()=>setBulk(10,'b10');
@@ -490,7 +781,8 @@ document.getElementById('bMax').onclick=()=>setBulk('max','bMax');
 btn.onclick=e=>{
 st.totalClicks=(st.totalClicks||0)+1;addQuestProg('click',1);
 if(!isFrenzy()){comboVal=Math.min(100,comboVal+8);if(comboVal>=100){frenzyEnd=Date.now()+10000;toast('🔥 РЕЖИМ ЯРОСТИ x2 НА 10 СЕКУНД!')}}
-const isCrit=Math.random()<((5+st.critClickLvl*3)/100),g=getClickGain()*(isCrit?5:1);st.score+=g;
+const isCrit=Math.random()<(getCritChance()/100),g=getClickGain()*(isCrit?getCritPower():1);st.score+=g;
+playSnd(isCrit?'crit':'click');spawnClickAura(e.clientX,e.clientY);
 const f=document.createElement('div');f.className='float'+(isCrit?' crit':'');f.textContent=(isCrit?'💥 +':'+')+fmt(g);
 f.style.left=(e.clientX-15)+'px';f.style.top=(e.clientY-20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),800);
 if(runAutoSkins()||runAutoUpgrades())renderLists();
@@ -501,20 +793,27 @@ const cFill=document.getElementById('comboFill'),cTxt=document.getElementById('c
 if(isSpinBuff()){const left=((spinBuffEnd-Date.now())/1000).toFixed(1);cFill.style.width=(left/30*100)+'%';cTxt.textContent='🎰 МЕГА-РУЛЕТКА x10 К КЛИКАМ! ('+left+'с)'}
 else if(isFrenzy()){const left=((frenzyEnd-Date.now())/1000).toFixed(1);cFill.style.width=(left*10)+'%';cTxt.textContent='🔥 ЯРОСТЬ x2 АКТИВНА! ('+left+'с)'}
 else{if(comboVal>0)comboVal=Math.max(0,comboVal-3);cFill.style.width=comboVal+'%';cTxt.textContent='🔥 Комбо: '+Math.round(comboVal)+'% (Нажми быстро для x2 Ярости!)'}
-const spinWait=Math.max(0,180-Math.floor((Date.now()-(st.lastSpin||0))/1000));
+const spinWait=Math.max(0,getSpinCooldown()-Math.floor((Date.now()-(st.lastSpin||0))/1000));
 wBtn.textContent=spinWait===0?'🎰 Рулетка (Бесплатно!)':'🎰 Рулетка ('+spinWait+'с)';wBtn.className='wheel-btn'+(spinWait===0?' free':'');
 },250);
 setInterval(()=>{
+if(st.ownedSats.length>0){const shots=st.ownedSats.includes(3)?3:1;st.score+=getClickGain()*shots;save();updateHUD()}
+},2000);
+setInterval(()=>{
 if(document.hidden)return;
 const drop=document.createElement('div');drop.className='bonus-drop';drop.textContent='🎁';drop.style.top=(15+Math.random()*65)+'vh';
-drop.onclick=()=>{const prize=Math.max(getClickGain()*100,getAutoPerTick()*(1000/getTickMs())*30);st.score+=prize;addQuestProg('gift',1);drop.remove();toast('🎁 Подарок пойман: +'+fmt(prize)+' 💀!');save();render()};
-document.body.appendChild(drop);setTimeout(()=>drop.remove(),9200);
+const claimGift=()=>{const prize=Math.max(getClickGain()*100,getAutoPerTick()*(1000/getTickMs())*30);st.score+=prize;addQuestProg('gift',1);drop.remove();playSnd('buy');toast('🎁 Подарок пойман: +'+fmt(prize)+' 💀!');save();render()};
+drop.onclick=claimGift;
+document.body.appendChild(drop);
+if(st.ownedSats.includes(1)){setTimeout(()=>{if(document.body.contains(drop))claimGift()},2500)}
+setTimeout(()=>drop.remove(),9200);
 },45000);
 let autoTimer=null;
 function restartTimer(){if(autoTimer)clearInterval(autoTimer);autoTimer=setInterval(()=>{let g=getAutoPerTick();if(g>0){if(Math.random()<(st.critLvl*0.05))g*=2;st.score+=g;if(runAutoSkins()||runAutoUpgrades())renderLists();checkAchs();save();updateHUD()}},getTickMs())}
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Точно удалить весь прогресс?')){st=JSON.parse(JSON.stringify(def));restartTimer();save();render()}};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Точно удалить весь прогресс?')){st=JSON.parse(JSON.stringify(def));lastSatCount=-1;restartTimer();save();render()}};
 if(st.lastSeen&&st.autoBots>0){const sec=Math.min(28800,Math.floor((Date.now()-st.lastSeen)/1000));if(sec>15){const offGain=Math.round(getAutoPerTick()*(1000/getTickMs())*sec);st.score+=offGain;setTimeout(()=>toast('💤 Офлайн-доход за '+Math.floor(sec/60)+' мин: +'+fmt(offGain)+' 💀'),500)}}
 checkAchs();restartTimer();render();
 </script>
 </body>
 </html>
+
